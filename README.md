@@ -61,4 +61,6 @@ Das kopiert Daten, Prompt-Logik, Bilder und Stile nach `src/katalog/`. Dort nie 
 2. Tag setzen und pushen, zum Beispiel `git tag v0.2.0 && git push --tags`.
 3. GitHub Actions baut die Installer und legt einen Release-Entwurf an. Dateien kurz prüfen, dann veröffentlichen.
 
-Secrets für das Signieren stehen in `.github/workflows/release.yml`. Ohne Apple-Secrets entsteht eine unsignierte Mac-App, die macOS beim ersten Öffnen blockiert.
+### Mac-App signieren
+
+GitHub Actions baut die Mac-App ohne Signatur, solange keine Apple-Secrets hinterlegt sind (Liste in `.github/workflows/release.yml`). macOS blockiert sie dann beim ersten Öffnen. `pnpm mac:signieren` baut deshalb lokal eine signierte und von Apple geprüfte `.dmg`, die im Release die unsignierte ersetzt. Zertifikat und Apple-Zugang liegen nur im Schlüsselbund, die einmalige Einrichtung steht oben in `scripts/mac-signieren.sh`.
